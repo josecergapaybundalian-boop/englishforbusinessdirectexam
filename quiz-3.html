@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Exam Quiz - Business English</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT BUSINESS CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>BUSINESS ENGLISH QUIZ</h2>
+    <p>Chumphon Vocational College — General Relations Department<br>Business English (20000-1219)</p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Exam</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">Business English (20000-1219)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>BUSINESS ENGLISH QUIZ - ADVANCE LEVEL</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>General Relations Department</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 60:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="Business English" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="20000-1219" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="682191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 2/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Mondays 08:00 - 10:00 (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" placeholder="Enter Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Examination</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT BUSINESS ENGLISH ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">BE</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">General Relations Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">BUSINESS<br>ENGLISH</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">ADVANCED QUIZ RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 2/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>ADVANCE LEVEL QUIZ</strong> for
+            <strong>Business English (20000-1219)</strong>, assessing professional communication skills in business introductions,
+            company profiles, telephone and online communication, business emails, meetings, presentations,
+            customer service, and basic business and financial vocabulary.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">EXAMINATION SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED EXAM SCORE (MAX 2.5%)</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 2.5%</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> Business English<br>
+                <strong>Course Code:</strong> 20000-1219<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · Business English</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">PROFESSIONAL COMMUNICATION · DIGITAL BUSINESS · WORKPLACE READINESS</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the test again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Relations Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=3600;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {"type":"section","title":"Topic 1: Strategic Business Communication","image":"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85","paragraphs":["Advanced communication requires adapting messages to stakeholder needs, managing ambiguity, and choosing a channel that supports the desired outcome. Strong communicators distinguish evidence from assumptions and confirm shared understanding."]},
+    {"q":"1. A director asks for a recommendation based on incomplete data. What is the most responsible response?","o":["Present the most likely outcome as a certainty.", "State the limitations, identify what is known, and explain what additional evidence is needed.", "Avoid making any recommendation until every possible fact is available.", "Select the option that is easiest to implement and omit the uncertainty."],"c":1},
+    {"q":"2. Two departments interpret the same project brief differently. What should the project lead do first?","o":["Clarify the intended outcome, assumptions, and success criteria with both teams.", "Ask each department to continue using its own interpretation.", "Send a longer version of the same brief without discussion.", "Assign blame to the department with fewer employees."],"c":0},
+    {"q":"3. Which statement best separates evidence from inference in a report?","o":["The launch will succeed because everyone likes the idea.", "Sales may rise, so the budget should be doubled immediately.", "The team is clearly unmotivated because the deadline moved.", "Sales increased 8% last quarter; this may indicate stronger demand, though other factors should be examined."],"c":3},
+    {"q":"4. A senior stakeholder disagrees with your analysis during a meeting. What is the strongest response?","o":["Insist that your analysis is correct because you prepared it.", "Withdraw the analysis to avoid conflict.", "Ask which assumption they question and review the supporting evidence together.", "Move the discussion to a private channel and never revisit it."],"c":2},
+    {"q":"5. Which approach is best when delivering a complex policy change to different audiences?","o":["Use one identical technical message for every audience.", "Tailor the explanation to each audience while keeping the policy facts consistent.", "Remove all details so the message is short.", "Share only the benefits and hide the operational impact."],"c":1},
+    {"q":"6. A message has led to repeated misunderstandings across a team. What is the most useful improvement?","o":["Add more jargon to make the message precise.", "Send it more frequently without changing the wording.", "Replace written communication with informal rumors.", "Test the message with a representative reader and revise unclear sections."],"c":3},
+    {"type":"section","title":"Topic 2: Executive Introductions and Stakeholder Relations","image":"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85","paragraphs":["Professional relationships depend on credibility, context, and purposeful follow-up. Strong networking communication recognizes roles, respects time, and identifies mutual interests without making premature demands."]},
+    {"q":"7. You are introducing a visiting executive to a partner who has not met them. Which introduction is most effective?","o":["Give both names, explain each person's relevant role, and state the purpose of the meeting.", "Mention their job titles only and leave them to find common ground.", "Describe one person's private career difficulties to create familiarity.", "Begin with a detailed account of your own achievements."],"c":0},
+    {"q":"8. At a networking event, a potential partner describes a current operational challenge. What should you do next?","o":["Immediately pitch a product before hearing the details.", "Promise that your company can solve it without checking.", "Ask a focused follow-up question to understand the challenge and its impact.", "Change the subject to your preferred service."],"c":2},
+    {"q":"9. An important stakeholder has not replied to your first meeting request. Which follow-up is most appropriate?","o":["Send the same message every hour until they respond.", "Send a concise, courteous follow-up that restates the purpose and offers suitable times.", "Copy the stakeholder's entire department to force a reply.", "Assume the silence means agreement."],"c":1},
+    {"q":"10. During a formal introduction, you forget the name of a person you are introducing. What is the best recovery?","o":["Invent a name and hope it is correct.", "Avoid introducing the person at all.", "Ask another guest to guess the name.", "Politely ask the person to remind you of their name, then continue smoothly."],"c":3},
+    {"q":"11. A stakeholder challenges your team's credibility because a previous commitment was missed. What response is most constructive?","o":["Acknowledge the missed commitment, explain the corrective steps, and provide a realistic update.", "Argue that the stakeholder is being too demanding.", "Promise immediate success without reviewing the situation.", "Blame a colleague before confirming the facts."],"c":0},
+    {"q":"12. What is the main purpose of a well-written post-meeting networking message?","o":["To request confidential information immediately.", "To summarize every sentence spoken in the meeting.", "To refer to a specific point discussed, thank the person, and agree on a relevant next step.", "To send a generic sales pitch unrelated to the discussion."],"c":2},
+    {"type":"section","title":"Topic 3: Organizational Design and Accountability","image":"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85","paragraphs":["Organizational effectiveness depends on clear decision rights, well-defined responsibilities, and escalation paths. Cross-functional work is stronger when teams understand dependencies and shared outcomes."]},
+    {"q":"13. A project repeatedly stalls because no one knows who can approve scope changes. Which control would best address the problem?","o":["Add more status meetings without changing authority.", "Let every team member approve changes independently.", "Ask the client to decide every internal task.", "Define decision rights, approval thresholds, and an escalation path."],"c":3},
+    {"q":"14. A customer issue involves both billing and technical support. What is the best organizational response?","o":["Transfer the customer between departments until one accepts ownership.", "Assign a coordinating owner while involving both specialist teams.", "Ask the customer to resolve the internal disagreement.", "Close the case because it crosses departmental boundaries."],"c":1},
+    {"q":"15. Which metric most directly helps assess whether a department is meeting a defined service commitment?","o":["A relevant service-level measure compared with its target over time", "The number of slides used in its monthly meeting", "The total number of messages sent by staff", "The number of employees who prefer the department's logo"],"c":0},
+    {"q":"16. A manager delegates a task but retains every decision and requires approval for minor details. What is the likely consequence?","o":["Faster independent decision-making at every level", "Less need for communication between employees", "Bottlenecks and reduced ownership by the person assigned the task", "Automatic improvement in accountability"],"c":2},
+    {"q":"17. Two teams have conflicting priorities because each is measured against a different target. What should leadership do?","o":["Increase both targets without reviewing them.", "Tell each team to ignore the other.", "Replace the targets with an informal verbal promise.", "Align the measures with shared business outcomes and clarify trade-offs."],"c":3},
+    {"q":"18. Why is a responsibility matrix useful in a complex project?","o":["It guarantees that no risks will occur.", "It clarifies who performs work, who is accountable, and who should be consulted or informed.", "It replaces the need for project decisions.", "It assigns all tasks to the most senior person."],"c":1},
+    {"type":"section","title":"Topic 4: High-Stakes Calls and Virtual Negotiation","image":"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85","paragraphs":["High-stakes calls require structured listening, careful verification, and control of sensitive information. In virtual discussions, participants should manage turn-taking, document agreements, and verify action owners."]},
+    {"q":"19. A caller claims to be a senior manager and demands a confidential customer file urgently. What should you do?","o":["Follow the approved identity-verification and access process before disclosing anything.", "Send the file because the caller sounds authoritative.", "Ask the caller to promise not to share it.", "Read the file aloud instead of sending it."],"c":0},
+    {"q":"20. During a negotiation call, the other party makes a proposal with an unclear condition. What is the best response?","o":["Accept it to maintain momentum.", "Reject the entire proposal immediately.", "Restate the condition in specific terms and ask the other party to confirm the interpretation.", "Record your own interpretation without checking."],"c":2},
+    {"q":"21. A virtual meeting has several participants speaking over one another. Which intervention is most effective?","o":["Allow the discussion to continue until one person gives up.", "Establish a speaking order, summarize the current point, and invite responses in turn.", "Mute all participants for the rest of the meeting.", "End the call without recording decisions."],"c":1},
+    {"q":"22. You are taking a call about a contractual change. Which note is most useful?","o":["Only the caller's mood", "A personal opinion about the caller", "A summary without dates or commitments", "The exact proposed change, relevant dates, decision status, and agreed follow-up"],"c":3},
+    {"q":"23. A colleague asks you to forward a meeting recording that includes sensitive discussion, but you are unsure whether they are authorized. What should you do?","o":["Check the recording's access rules and the colleague's authorization first.", "Forward it to their personal email account.", "Send it to the entire department for transparency.", "Remove the meeting title and send it anyway."],"c":0},
+    {"q":"24. After a virtual negotiation, why should the parties confirm decisions in writing?","o":["To make the discussion appear more formal than it was", "To prevent either party from asking questions later", "To create a shared record of commitments, owners, and deadlines", "To replace any required contract review automatically"],"c":2},
+    {"type":"section","title":"Topic 5: Executive Emails and Persuasive Writing","image":"https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85","paragraphs":["Executive writing prioritizes the decision or action required, uses evidence proportionately, and makes risks and deadlines explicit. Tone should remain professional even when communicating difficult news."]},
+    {"q":"25. A senior leader needs to decide whether to delay a launch. Which opening is most effective?","o":["I hope you are doing well and have time to read my long update.", "There are many things happening with the project at the moment.", "I am writing about several points that may or may not be important.", "Decision needed by Tuesday: approve the launch delay due to two unresolved compliance risks."],"c":3},
+    {"q":"26. You must report a serious delay but do not yet know its full impact. Which wording is most responsible?","o":["The launch is definitely ruined.", "The delivery date is at risk; we are assessing the impact and will provide a confirmed update by 3 p.m.", "The delay will not matter, so no action is needed.", "The team failed completely."],"c":1},
+    {"q":"27. Which technique most improves an executive email containing several decisions and supporting details?","o":["Put the requested decisions first, then organize evidence and actions under clear headings.", "Place the main request at the end after unrelated background.", "Use a different topic in every paragraph without transitions.", "Remove deadlines so the reader can decide independently."],"c":0},
+    {"q":"28. A colleague sends a draft with a factual error that could affect a client decision. What should you do?","o":["Leave it because the writing style is polished.", "Correct it silently without notifying the owner of the change.", "Flag the error, verify the correct information, and ensure the final version is accurate.", "Forward it to the client and explain later."],"c":2},
+    {"q":"29. Which sentence is most suitable for a tactful but firm deadline reminder?","o":["You clearly do not respect deadlines.", "If you miss this again, there will be trouble.", "I guess you might send it whenever you can.", "To keep the review on schedule, please send the final figures by 2 p.m. Thursday."],"c":3},
+    {"q":"30. When is it appropriate to include a risk in an executive summary?","o":["Only after the risk has already occurred", "When the risk could materially affect the decision, outcome, or timing", "Never, because risks make proposals less persuasive", "Only when the risk is unrelated to the recommendation"],"c":1},
+    {"type":"section","title":"Topic 6: Decision Meetings and Cross-Functional Leadership","image":"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85","paragraphs":["Advanced meetings convert discussion into decisions. Effective facilitators surface assumptions, distinguish unresolved questions from decisions, and assign clear owners and deadlines."]},
+    {"q":"31. A meeting has generated many ideas but no decision. What should the facilitator do?","o":["Restate the decision to be made, compare options against agreed criteria, and confirm the chosen path.", "Schedule the same meeting without an agenda.", "Choose the first idea mentioned without discussion.", "Record all ideas as approved decisions."],"c":0},
+    {"q":"32. A team supports a proposal, but its forecast depends on an untested assumption. What is the best next step?","o":["Treat the forecast as confirmed because the team agrees.", "Remove the assumption from the minutes.", "Identify a way to test the assumption and record it as a condition or risk.", "Approve the proposal and avoid discussing uncertainty."],"c":2},
+    {"q":"33. Which meeting record best supports accountability?","o":["A verbatim transcript of every comment", "A list of attendees only", "A summary of the general mood", "Decisions, action owners, deadlines, dependencies, and unresolved issues"],"c":3},
+    {"q":"34. Two departments disagree about resource allocation. Which method is most defensible?","o":["Let each department use the resources without coordination.", "Compare requests against shared priorities, impact, urgency, and constraints.", "Allocate resources equally regardless of need.", "Ask employees to vote without considering project goals."],"c":1},
+    {"q":"35. A decision is made but one key stakeholder was absent. What should the meeting lead do?","o":["Share the decision and rationale, identify any required review, and confirm next steps.", "Assume the absent stakeholder automatically agrees.", "Delete the decision from the record.", "Restart all work without explaining why."],"c":0},
+    {"q":"36. Why should a facilitator distinguish a decision from an action item?","o":["Both terms always mean the same thing.", "Action items do not need owners.", "A decision states what has been agreed; an action item specifies work needed to carry it out.", "Decisions should never be documented."],"c":2},
+    {"type":"section","title":"Topic 7: Analytical Presentations and Reports","image":"https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=85","paragraphs":["Decision-focused reports connect evidence to implications and recommendations. Visuals should be accurate and accessible, while limitations and assumptions should be made explicit."]},
+    {"q":"37. A chart shows revenue rising while profit falls. What is the most appropriate interpretation?","o":["The business is unquestionably performing better.", "The chart must be wrong because revenue rose.", "Revenue growth guarantees higher profit in the next period.", "Costs or margins may have changed, so further analysis is needed before concluding performance improved."],"c":3},
+    {"q":"38. A report compares this month's results with a holiday-season month. What should the analyst consider?","o":["Ignore the difference because both months use the same currency.", "Seasonality and other factors that may make the comparison misleading", "Remove the dates from the chart", "Use only the larger number in the conclusion"],"c":1},
+    {"q":"39. Which recommendation is strongest in a business report?","o":["A specific action linked to evidence, expected impact, constraints, and a way to measure results", "A general statement that the company should do better", "A proposal supported only by personal preference", "A list of facts with no conclusion"],"c":0},
+    {"q":"40. A slide uses a truncated vertical axis that exaggerates a small difference. What is the main concern?","o":["The slide is too simple.", "The colors are not decorative enough.", "The visual may mislead the audience about the size of the difference.", "The title should be longer."],"c":2},
+    {"q":"41. The data sample is small and may not represent all customers. How should this limitation be handled?","o":["Hide it so the recommendation sounds stronger.", "Claim that every customer has the same opinion.", "Remove all numerical results.", "State the limitation and avoid generalizing beyond what the sample supports."],"c":3},
+    {"q":"42. What should an executive summary do in a long analytical report?","o":["Repeat each paragraph in full.", "Present the key issue, most important findings, implications, and recommended action concisely.", "Introduce unrelated background.", "Include every raw data point."],"c":1},
+    {"type":"section","title":"Topic 8: Escalation, Service Recovery, and Negotiation","image":"https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85","paragraphs":["Complex customer situations require empathy and clear boundaries. A good recovery process verifies facts, explains available remedies, documents commitments, and escalates issues with relevant evidence."]},
+    {"q":"43. A long-term client demands an exception that would violate a compliance rule. What is the best response?","o":["Explain the constraint respectfully, avoid making an unauthorized exception, and explore compliant alternatives.", "Approve the exception because the client is valuable.", "Tell the client compliance is not your concern.", "Hide the request from the compliance team."],"c":0},
+    {"q":"44. A customer describes a problem but gives conflicting dates. What should the service representative do?","o":["Choose whichever date makes the company look best.", "Assume the customer is dishonest.", "Ask neutral clarifying questions and verify the timeline using available records.", "Close the complaint until the customer provides a perfect account."],"c":2},
+    {"q":"45. A complaint requires specialist review and will take longer than expected. Which update is best?","o":["Do not contact the customer until the case is closed.", "Promise resolution today even though it is not possible.", "Ask the customer to contact the specialist directly without context.", "Explain the review step, give a realistic update time, and identify the contact for follow-up."],"c":3},
+    {"q":"46. A customer is angry and begins making personal insults. How should the employee respond?","o":["Return the insults to show confidence.", "Remain calm, set a respectful boundary, and continue or escalate according to policy.", "Agree to every demand to end the interaction.", "Share the customer's behavior publicly."],"c":1},
+    {"q":"47. Why is it important to distinguish an apology from a promise of compensation?","o":["An apology acknowledges the experience, while compensation may require policy review and authorization.", "An apology automatically authorizes any refund.", "Compensation never needs documentation.", "Both statements mean the company accepts every legal claim."],"c":0},
+    {"q":"48. A proposed resolution solves the immediate complaint but not the recurring cause. What should the team consider?","o":["Close all similar cases without review.", "Focus only on the most recent customer.", "Investigate the underlying process and take preventive action where appropriate.", "Remove the complaint history."],"c":2},
+    {"type":"section","title":"Topic 9: Financial Controls and Document Accuracy","image":"https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=85","paragraphs":["Accurate financial administration requires reconciliation, authorization, secure handling of records, and verification of changes to payment instructions. Unusual requests should be checked through trusted channels."]},
+    {"q":"49. A supplier invoice differs from the approved purchase order in both quantity and unit price. What is the correct action?","o":["Pay the invoice because the supplier issued it.", "Change the purchase order to match without approval.", "Pay only the amount that seems reasonable.", "Hold processing and investigate the discrepancies against the order and delivery records."],"c":3},
+    {"q":"50. A request to change a supplier's bank account arrives from a familiar email address but uses unusual wording. What is the best control?","o":["Reply to the email asking for the new account again.", "Verify the request using a previously established, trusted contact method before changing records.", "Make the change because the sender address is familiar.", "Forward the request to the supplier's customers."],"c":1},
+    {"q":"51. What does reconciliation help an organization establish?","o":["Whether related records agree and where discrepancies require investigation", "Whether every transaction was profitable", "Whether all suppliers should receive identical payments", "Whether approval controls can be removed"],"c":0},
+    {"q":"52. An employee asks you to split one purchase into smaller invoices to avoid an approval threshold. What should you do?","o":["Split it as requested because the total cost stays the same.", "Ask the supplier to use different dates.", "Decline to bypass the control and follow the organization's purchasing policy.", "Delete the original request."],"c":2},
+    {"q":"53. Why should access to financial records follow the principle of least privilege?","o":["It makes all records public.", "It prevents authorized staff from doing their jobs.", "It removes the need for audit logs.", "It limits access to the information and actions needed for each person's role."],"c":3},
+    {"q":"54. A receipt total does not match the payment confirmation. What should you do?","o":["Edit the receipt until it matches.", "Check the transaction details and resolve the mismatch before finalizing the record.", "Ignore the difference if it is small.", "Delete both records."],"c":1},
+    {"type":"section","title":"Topic 10: Operational Risk and Professional Judgment","image":"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85","paragraphs":["Professional judgment includes prioritizing risk, protecting confidential information, escalating concerns, and communicating dependencies before they cause missed commitments."]},
+    {"q":"55. You discover a spreadsheet containing sensitive customer data was sent to the wrong external recipient. What should you do first?","o":["Follow the incident-response procedure promptly, report the exposure, and avoid further unauthorized sharing.", "Delete your sent email and assume the risk is resolved.", "Wait to see whether the recipient notices.", "Send the spreadsheet to more colleagues for advice."],"c":0},
+    {"q":"56. Two urgent requests conflict and both cannot be completed by the same deadline. What is the best action?","o":["Choose the request from the most senior person without reviewing impact.", "Ignore one request without informing anyone.", "Assess urgency and impact, communicate the conflict, and agree on priorities with the relevant decision-maker.", "Work on both at once without estimating what can be completed."],"c":2},
+    {"q":"57. A colleague proposes skipping a required quality check to meet a deadline. What should you do?","o":["Agree because deadlines always take priority.", "Skip it but do not document the decision.", "Change the record to show that the check occurred.", "Explain the risk, follow the required control, and escalate the deadline conflict if needed."],"c":3},
+    {"q":"58. A task depends on another team that has not confirmed delivery. How should you manage the risk?","o":["Assume delivery will happen on time.", "Track the dependency, confirm its status, and communicate a contingency if the timing is critical.", "Remove the dependency from the plan.", "Wait until the task is overdue before following up."],"c":1},
+    {"q":"59. You notice a recurring process error that has not yet caused a major loss. What is the most appropriate response?","o":["Document the pattern and raise it through the appropriate improvement or risk process.", "Ignore it until a serious loss occurs.", "Correct only today's instance and conceal the pattern.", "Blame the newest employee without checking the cause."],"c":0},
+    {"q":"60. A manager asks you to alter a record so that a missed deadline is not visible. What should you do?","o":["Make the change because the manager requested it.", "Delete the entire record history.", "Refuse to falsify the record and follow the appropriate reporting or escalation process.", "Ask a coworker to make the change instead."],"c":2}
+];
+
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 2.5).toFixed(2);
+    return { raw, weighted };
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+    examSubmitted = true;
+    const { raw, weighted } = calculateScore();
+
+    // Save the latest submitted attempt for the Business English grading system.
+    const BUSINESS_ENGLISH_QUIZ_STORAGE_KEY = "cpvc_biz_english_quiz_scores";
+    const studentIdForRecord = document.getElementById("studentId").value.trim();
+    const studentNameForRecord = document.getElementById("studentName").value.trim();
+    let businessEnglishQuizRecords = {};
+    try {
+        businessEnglishQuizRecords = JSON.parse(localStorage.getItem(BUSINESS_ENGLISH_QUIZ_STORAGE_KEY) || "{}") || {};
+    } catch (storageError) {
+        businessEnglishQuizRecords = {};
+    }
+    if (studentIdForRecord) {
+        const studentRecord = businessEnglishQuizRecords[studentIdForRecord] || {};
+        const previousQuizRecord = studentRecord["quiz3"] || {};
+        studentRecord["quiz3"] = {
+            raw: raw,
+            weighted: Number(weighted),
+            attempts: (Number(previousQuizRecord.attempts) || 0) + 1,
+            submittedAt: new Date().toISOString(),
+            studentName: studentNameForRecord
+        };
+        businessEnglishQuizRecords[studentIdForRecord] = studentRecord;
+        try {
+            localStorage.setItem(BUSINESS_ENGLISH_QUIZ_STORAGE_KEY, JSON.stringify(businessEnglishQuizRecords));
+        } catch (storageError) {
+            console.error("Unable to save Business English Quiz 3 score:", storageError);
+        }
+    }
+    
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">EXAM SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the examination.</p>
+        ${studentIdForRecord ? '<p style="color:#86efac;margin-top:8px;">Your latest score has been recorded for the attendance and grading system.</p>' : '<p style="color:#fbbf24;margin-top:8px;">Score not connected: please enter your Student ID before submitting next time.</p>'}
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            Weighted Score (maximum 2.5%): <span style="color:var(--accent);">${weighted} / 2.5%</span>
+        </div>
+    `;
+    
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 3600;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>

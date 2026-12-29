@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Exam Quiz - Business English</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT BUSINESS CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>BUSINESS ENGLISH QUIZ</h2>
+    <p>Chumphon Vocational College — General Relations Department<br>Business English (20000-1219)</p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Exam</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">Business English (20000-1219)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>BUSINESS ENGLISH QUIZ - BASIC LEVEL</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>General Relations Department</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 60:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="Business English" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="20000-1219" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="682191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 2/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Mondays 08:00 - 10:00 (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" placeholder="Enter Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Examination</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT BUSINESS ENGLISH ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">BE</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">General Relations Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">BUSINESS<br>ENGLISH</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">BASIC QUIZ RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 2/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>BASIC LEVEL QUIZ</strong> for
+            <strong>Business English (20000-1219)</strong>, assessing professional communication skills in business introductions,
+            company profiles, telephone and online communication, business emails, meetings, presentations,
+            customer service, and basic business and financial vocabulary.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">EXAMINATION SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED EXAM SCORE</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 2.5%</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> Business English<br>
+                <strong>Course Code:</strong> 20000-1219<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · Business English</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">PROFESSIONAL COMMUNICATION · DIGITAL BUSINESS · WORKPLACE READINESS</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the test again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Relations Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=3600;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {"type": "section", "title": "Topic 1: Basic Business Communication", "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Business communication helps people share information at work. Use simple, polite words and keep messages clear.", "Communication can be spoken, written, or sent online. Choose a suitable way to share information with the right person."]},
+    {"q": "1. What is the main purpose of business communication?", "o": ["To share information at work", "To make every message very long", "To avoid speaking to coworkers", "To use difficult words"], "c": 0},
+    {"q": "2. Which message is the clearest?", "o": ["Thing is done maybe", "I finished the report.", "You know what I mean", "The stuff is there"], "c": 1},
+    {"q": "3. Which word is polite in a request?", "o": ["Give", "Now", "Please", "Move"], "c": 2},
+    {"q": "4. What should you do if you do not understand a work message?", "o": ["Guess and continue", "Ignore the message", "Tell everyone it is wrong", "Ask the sender to explain"], "c": 3},
+    {"q": "5. Which is a good way to communicate at work?", "o": ["Use clear and respectful words", "Interrupt people often", "Share rumors", "Hide important details"], "c": 0},
+    {"q": "6. Which channel can be used for business communication?", "o": ["Only handwritten letters", "Email", "Only face-to-face talks", "Only posters"], "c": 1},
+    {"type": "section", "title": "Topic 2: Greetings & Introductions", "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["People greet colleagues and introduce themselves at work. A friendly greeting and a person's name help start a conversation.", "Use polite language when meeting a new customer or coworker. Listen carefully and speak clearly."]},
+    {"q": "7. Which greeting is suitable when meeting a customer in the morning?", "o": ["See you later", "Good night", "Good morning", "Never mind"], "c": 2},
+    {"q": "8. How can you introduce yourself professionally?", "o": ["Who are you?", "You know me.", "Call someone else.", "Hello, my name is Nida. I work in sales."], "c": 3},
+    {"q": "9. What should you do when someone tells you their name?", "o": ["Listen carefully", "Laugh at the name", "Ignore the person", "Change the subject immediately"], "c": 0},
+    {"q": "10. Which phrase is a polite introduction?", "o": ["Move away.", "Nice to meet you.", "What do you want?", "You are late."], "c": 1},
+    {"q": "11. If you did not hear someone's name, what can you say?", "o": ["Your name is strange.", "I will guess.", "Could you please repeat your name?", "Do not tell me."], "c": 2},
+    {"q": "12. What is good behavior during an introduction?", "o": ["Look away the whole time", "Keep interrupting", "Talk only about yourself", "Be friendly and respectful"], "c": 3},
+    {"type": "section", "title": "Topic 3: Company & Departments", "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["A company sells products or provides services. Different departments work together to help the business operate.", "A company profile often includes the company name, products or services, and basic information about its work."]},
+    {"q": "13. What does a company sell or provide?", "o": ["Products or services", "Only holidays", "Only employee names", "Only meeting rooms"], "c": 0},
+    {"q": "14. Which department often hires new employees?", "o": ["Accounting", "Human Resources", "Delivery", "Customer Service"], "c": 1},
+    {"q": "15. Which department commonly helps customers with questions?", "o": ["Payroll", "Security", "Customer Service", "Maintenance"], "c": 2},
+    {"q": "16. What information may be included in a company profile?", "o": ["A student's homework", "A weather forecast only", "A list of unrelated jokes", "The company's name and services"], "c": 3},
+    {"q": "17. Why do departments work together?", "o": ["To help the company operate well", "To stop sharing information", "To make work harder", "To avoid customers"], "c": 0},
+    {"q": "18. Who usually manages a company's money records?", "o": ["The receptionist only", "The accounting team", "The delivery driver only", "The visitor"], "c": 1},
+    {"type": "section", "title": "Topic 4: Telephone & Online Communication", "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["When answering a business phone, greet the caller and say the company name. Speak clearly and ask how you can help.", "In online meetings, take turns speaking and be respectful. Mute your microphone when you are not speaking."]},
+    {"q": "19. How should you begin answering a business phone?", "o": ["Say nothing", "Ask who it is rudely", "Greet the caller and name the company", "Hang up"], "c": 2},
+    {"q": "20. What can you say when offering help on the phone?", "o": ["Do not call again.", "I am too busy.", "What is your problem?", "How may I help you?"], "c": 3},
+    {"q": "21. During an online meeting, what should you do when you are not speaking?", "o": ["Mute your microphone if needed", "Play music loudly", "Talk over the speaker", "Leave without telling anyone"], "c": 0},
+    {"q": "22. If you cannot hear a caller clearly, what should you say?", "o": ["Speak louder yourself only", "Could you please repeat that?", "I do not care.", "Call someone else."], "c": 1},
+    {"q": "23. What should you do before transferring a caller?", "o": ["Hang up without explanation", "Give the caller a random number", "Explain where you are transferring the call", "Ignore the caller"], "c": 2},
+    {"q": "24. Which behavior is appropriate in an online meeting?", "o": ["Send rude messages", "Interrupt everyone", "Share private details publicly", "Listen and take turns speaking"], "c": 3},
+    {"type": "section", "title": "Topic 5: Basic Business Emails", "image": "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["A business email usually has a subject, greeting, message, and closing. Check spelling and the recipient before sending.", "Use polite phrases such as 'Could you please…?' and 'Thank you for your help.'"]},
+    {"q": "25. Which item should a business email usually have?", "o": ["A subject line", "A game score", "A joke title only", "A shopping list unrelated to work"], "c": 0},
+    {"q": "26. Which greeting is suitable for a formal email?", "o": ["Hey you!", "Dear Ms. Lee,", "What's up?", "Listen here"], "c": 1},
+    {"q": "27. Which sentence is a polite request?", "o": ["Send it now!", "You must do it.", "Could you please send the file?", "I don't care about the file."], "c": 2},
+    {"q": "28. What should you check before sending an email?", "o": ["Only the font color", "Whether it is very long", "Whether everyone is copied", "The recipient and spelling"], "c": 3},
+    {"q": "29. Which is a suitable email closing?", "o": ["Best regards,", "Go away,", "Whatever,", "No more words"], "c": 0},
+    {"q": "30. What should you do if you attach a file to an email?", "o": ["Forget about it", "Check that the correct file is attached", "Attach a random file", "Leave the message blank"], "c": 1},
+    {"type": "section", "title": "Topic 6: Meetings & Teamwork", "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Meetings help people share ideas and make plans. Arrive on time, listen to others, and follow the topic.", "Teamwork means people cooperate and complete tasks together. Each person should understand their job."]},
+    {"q": "31. Why do people hold meetings?", "o": ["To waste everyone's time", "To avoid decisions", "To share information and make plans", "To stop teamwork"], "c": 2},
+    {"q": "32. What is good teamwork?", "o": ["One person does everything", "People refuse to help", "Everyone ignores the plan", "People cooperate to complete tasks"], "c": 3},
+    {"q": "33. What should you do when a coworker is speaking?", "o": ["Listen without interrupting", "Talk louder than them", "Look for an argument", "Leave immediately"], "c": 0},
+    {"q": "34. What is a meeting agenda?", "o": ["A payment receipt", "A list of topics to discuss", "A company logo", "A phone number"], "c": 1},
+    {"q": "35. If you cannot attend a meeting, what should you do?", "o": ["Say nothing and disappear", "Tell coworkers after the meeting only", "Inform the organizer as soon as possible", "Blame another person"], "c": 2},
+    {"q": "36. After a meeting, what is helpful?", "o": ["Forget every task", "Change the decisions secretly", "Delete all notes", "Remember the agreed tasks and deadlines"], "c": 3},
+    {"type": "section", "title": "Topic 7: Presentations", "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["A presentation shares information with a group. Speak clearly and explain the main points.", "Simple pictures and charts can help people understand information. Keep slides easy to read."]},
+    {"q": "37. What is the purpose of a presentation?", "o": ["To share information with an audience", "To hide the topic", "To confuse listeners", "To read a private diary"], "c": 0},
+    {"q": "38. How should you speak during a presentation?", "o": ["As fast as possible", "Clearly and at a suitable speed", "With your back to the audience", "So quietly nobody can hear"], "c": 1},
+    {"q": "39. What can a chart help an audience understand?", "o": ["A person's private password", "An unrelated story", "Information or numbers", "A secret message"], "c": 2},
+    {"q": "40. What should you do if a listener asks a question?", "o": ["Laugh at them", "Ignore every question", "End the presentation at once", "Listen and answer politely"], "c": 3},
+    {"q": "41. What is a good slide like?", "o": ["Easy to read and not too crowded", "Full of tiny text", "Unrelated to the topic", "Made only of random pictures"], "c": 0},
+    {"q": "42. Before a presentation, what is useful?", "o": ["Avoid preparing", "Practice the main points", "Delete the slides", "Arrive after it ends"], "c": 1},
+    {"type": "section", "title": "Topic 8: Customer Service", "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Good customer service means listening to customers and trying to help them politely.", "If a customer has a problem, stay calm, apologize for the trouble, and ask for the details."]},
+    {"q": "43. What is good customer service?", "o": ["Arguing with every customer", "Ignoring customer questions", "Listening and trying to help", "Making customers wait without reason"], "c": 2},
+    {"q": "44. A customer is upset. What should you do first?", "o": ["Shout back", "Walk away without listening", "Promise anything", "Stay calm and listen"], "c": 3},
+    {"q": "45. Which phrase is polite when a customer needs help?", "o": ["How can I help you?", "That is not my problem.", "Go away.", "Stop talking."], "c": 0},
+    {"q": "46. If you do not know an answer to a customer's question, what should you do?", "o": ["Make up an answer", "Ask a coworker or find the correct information", "Ignore the customer", "Blame the customer"], "c": 1},
+    {"q": "47. What details may help you check a customer's order?", "o": ["Their favorite movie", "Their shoe size", "The order number", "Their holiday plans"], "c": 2},
+    {"q": "48. Why should you follow up on a customer problem?", "o": ["To make it take longer", "To avoid responsibility", "To forget the customer", "To check that the problem was handled"], "c": 3},
+    {"type": "section", "title": "Topic 9: Money & Business Documents", "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Businesses use invoices, receipts, and quotations. These documents help people understand prices and payments.", "Revenue is money a business receives from sales. Expenses are the costs of running the business."]},
+    {"q": "49. What does an invoice usually show?", "o": ["An amount a customer needs to pay", "A list of meeting topics", "A staff holiday photo", "A company greeting"], "c": 0},
+    {"q": "50. What is a receipt used for?", "o": ["To request a job interview", "To show that payment was made", "To introduce a company", "To schedule a meeting"], "c": 1},
+    {"q": "51. A pen costs 20 baht. What is the cost of 3 pens?", "o": ["20 baht", "23 baht", "60 baht", "6 baht"], "c": 2},
+    {"q": "52. What are business expenses?", "o": ["Only money from sales", "Only customer names", "Only office greetings", "Costs of running a business"], "c": 3},
+    {"q": "53. A quotation usually tells a customer:", "o": ["The proposed price and terms", "The employee's home address", "The meeting's attendance only", "The weather tomorrow"], "c": 0},
+    {"q": "54. A product costs 100 baht and the customer pays 100 baht. How much change is due?", "o": ["100 baht", "0 baht", "50 baht", "200 baht"], "c": 1},
+    {"type": "section", "title": "Topic 10: Workplace English & Daily Tasks", "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["At work, people ask questions, give updates, and explain what they are doing. Short, clear sentences help everyone understand.", "Be polite, follow instructions, and ask for help when you do not understand a task."]},
+    {"q": "55. Which sentence gives a work update?", "o": ["I like blue.", "What is your hobby?", "I have finished the task.", "Good night, yesterday."], "c": 2},
+    {"q": "56. What should you do if an instruction is unclear?", "o": ["Do nothing forever", "Pretend you understand", "Guess without checking", "Ask a polite question"], "c": 3},
+    {"q": "57. Which phrase is useful when asking for help?", "o": ["Could you help me, please?", "Do it for me now.", "You are no help.", "I will not listen."], "c": 0},
+    {"q": "58. Which behavior shows that you are reliable at work?", "o": ["Forget deadlines often", "Complete tasks on time", "Ignore instructions", "Blame teammates"], "c": 1},
+    {"q": "59. If a task will be late, what should you do?", "o": ["Wait until everyone complains", "Hide the problem", "Tell the supervisor as early as possible", "Say nothing"], "c": 2},
+    {"q": "60. Which sentence is grammatically correct?", "o": ["She work in sales.", "He are a manager.", "They is at work.", "She works in sales."], "c": 3}
+];
+
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 2.5).toFixed(2);
+    return { raw, weighted };
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+    examSubmitted = true;
+    const { raw, weighted } = calculateScore();
+
+    // Save the latest submitted attempt for the Business English grading system.
+    const BUSINESS_ENGLISH_QUIZ_STORAGE_KEY = "cpvc_biz_english_quiz_scores";
+    const studentIdForRecord = document.getElementById("studentId").value.trim();
+    const studentNameForRecord = document.getElementById("studentName").value.trim();
+    let businessEnglishQuizRecords = {};
+    try {
+        businessEnglishQuizRecords = JSON.parse(localStorage.getItem(BUSINESS_ENGLISH_QUIZ_STORAGE_KEY) || "{}") || {};
+    } catch (storageError) {
+        businessEnglishQuizRecords = {};
+    }
+    if (studentIdForRecord) {
+        const studentRecord = businessEnglishQuizRecords[studentIdForRecord] || {};
+        const previousQuizRecord = studentRecord["quiz1"] || {};
+        studentRecord["quiz1"] = {
+            raw: raw,
+            weighted: Number(weighted),
+            attempts: (Number(previousQuizRecord.attempts) || 0) + 1,
+            submittedAt: new Date().toISOString(),
+            studentName: studentNameForRecord
+        };
+        businessEnglishQuizRecords[studentIdForRecord] = studentRecord;
+        try {
+            localStorage.setItem(BUSINESS_ENGLISH_QUIZ_STORAGE_KEY, JSON.stringify(businessEnglishQuizRecords));
+        } catch (storageError) {
+            console.error("Unable to save Business English Quiz 1 score:", storageError);
+        }
+    }
+    
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">EXAM SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the examination.</p>
+        ${studentIdForRecord ? '<p style="color:#86efac;margin-top:8px;">Your latest score has been recorded for the attendance and grading system.</p>' : '<p style="color:#fbbf24;margin-top:8px;">Score not connected: please enter your Student ID before submitting next time.</p>'}
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            Weighted Score (maximum 2.5%): <span style="color:var(--accent);">${weighted} / 2.5%</span>
+        </div>
+    `;
+    
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 3600;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Examination - Business English</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT BUSINESS CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>FINAL EXAMINATION</h2>
+    <p>Chumphon Vocational College — General Relations Department<br>Business English (20000-1219)</p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Exam</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">Business English (20000-1219)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>FINAL EXAMINATION</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>General Relations Department</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 60:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="Business English" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="20000-1219" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="682191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 2/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Mondays 08:00 - 10:00 (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" type="text" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" autocomplete="off" placeholder="Enter 11-digit Student ID" aria-label="11-digit Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Examination</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT BUSINESS ENGLISH ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">BE</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">General Relations Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">BUSINESS<br>ENGLISH</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">FINAL ASSESSMENT RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 2/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>FINAL EXAMINATION</strong> for
+            <strong>Business English (20000-1219)</strong>, assessing professional communication skills in business introductions,
+            company profiles, telephone and online communication, business emails, meetings, presentations,
+            customer service, and basic business and financial vocabulary.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">EXAMINATION SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED FINAL GRADE</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 20</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> Business English<br>
+                <strong>Course Code:</strong> 20000-1219<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · Business English</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">PROFESSIONAL COMMUNICATION · DIGITAL BUSINESS · WORKPLACE READINESS</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the test again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Relations Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=3600;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {"type": "section", "title": "Topic 1: Strategic Business Communication", "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Effective business communication aligns audience, purpose, channel, and tone. Professionals adapt messages to stakeholders while preserving accuracy and a clear call to action.", "In complex workplaces, concise communication is not simply short writing; it is the deliberate selection of relevant information, evidence, and next steps."]},
+    {"q": "1. A regional manager needs approval for a delayed launch. Which message best combines context, impact, and a clear request?", "o": ["The launch is late. Please advise.", "Due to a supplier delay, launch is now projected for 18 June; this may affect the campaign. Please approve the revised timeline by noon tomorrow.", "We have a problem with suppliers and there are many things to consider.", "Unfortunately, everything is delayed, and we hope this is acceptable."], "c": 1},
+    {"q": "2. A colleague sends a lengthy update with no requested action. What revision would most improve its business effectiveness?", "o": ["Add more background to demonstrate effort.", "Replace all technical terms with informal expressions.", "Lead with the decision needed, summarize key evidence, and state the owner and deadline.", "Move the main point to the final paragraph."], "c": 2},
+    {"q": "3. Which sentence uses the most appropriate level of certainty for a forecast that is supported but not guaranteed?", "o": ["The new campaign will definitely double revenue.", "The new campaign cannot fail.", "Revenue is guaranteed to increase by 20%.", "Based on current conversion data, the campaign is likely to improve revenue, although results may vary."], "c": 3},
+    {"q": "4. A message to a client contains confidential pricing information. Which practice is most appropriate?", "o": ["Verify recipients and permissions before sending, and use the approved secure channel.", "Copy the entire department for transparency.", "Use a personal email account to send it faster.", "Put the confidential figures in the subject line."], "c": 0},
+    {"q": "5. Which revision best removes ambiguity from 'Please send it to them after the meeting'?", "o": ["Please send it later.", "Please send the report to the finance team by 3 p.m. after today's meeting.", "Please send that to those people.", "It should be sent after everything is finished."], "c": 1},
+    {"q": "6. A client misunderstands a technical proposal. What is the best response?", "o": ["Repeat the same technical explanation more loudly.", "Tell the client to read the proposal again.", "Reframe the explanation in plain language, check understanding, and invite specific questions.", "Withdraw the proposal immediately."], "c": 2},
+    {"type": "section", "title": "Topic 2: Professional Introductions & Cross-Cultural Etiquette", "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Professional introductions establish credibility and create opportunities for collaboration. Appropriate titles, attentive listening, and culturally aware language help build rapport.", "Business etiquette varies across cultures, so professionals should avoid assumptions and observe the preferences of their international partners."]},
+    {"q": "7. You are introducing a visiting director whose title and preferred form of address are known. Which opening is most appropriate?", "o": ["Hey, this is the director.", "You already know who this is.", "Meet our important person.", "May I introduce Ms. Anongchai, our Operations Director, who is visiting from Bangkok."], "c": 3},
+    {"q": "8. At an international networking event, you did not hear a person's name clearly. What should you say?", "o": ["I'm sorry, could you please repeat your name? I'd like to make sure I pronounce it correctly.", "I'll just call you friend.", "Your name is too difficult.", "Never mind; I will find out later."], "c": 0},
+    {"q": "9. A partner from another culture pauses for several seconds before answering. What is the most professional interpretation?", "o": ["The partner has rejected the proposal.", "The partner is being disrespectful.", "Allow time for a response; silence may reflect thoughtfulness or communication norms.", "End the conversation to avoid discomfort."], "c": 2},
+    {"q": "10. Which introduction best establishes a professional connection between two colleagues?", "o": ["You two should talk.", "Ms. Lee leads our e-commerce team, and Mr. Patel is advising us on regional logistics; I thought your projects might align.", "This is Lee, and that's Patel.", "You both work in business, so introduce yourselves."], "c": 1},
+    {"q": "11. A business card is offered during a meeting. What is the most respectful response in a context where card exchange is formal?", "o": ["Put it away without looking.", "Write notes on it immediately while the person speaks.", "Pass it to another attendee without comment.", "Receive it attentively, review the details, and handle it respectfully."], "c": 3},
+    {"q": "12. Which phrase maintains politeness while asking a senior colleague to clarify a point?", "o": ["Could you clarify what you mean by the revised delivery window?", "That makes no sense.", "Explain it properly.", "You are being unclear."], "c": 0},
+    {"type": "section", "title": "Topic 3: Company Profiles, Structure & Strategy", "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["A strong company profile communicates an organization's purpose, competitive advantage, services, market, and measurable achievements.", "Understanding organizational functions helps employees direct inquiries correctly and explain how departments contribute to strategic objectives."]},
+    {"q": "13. A company profile is intended for potential investors. Which information should be prioritized?", "o": ["The office's daily lunch menu.", "A complete list of every employee's hobbies.", "Business model, market opportunity, competitive advantage, performance indicators, and growth strategy.", "Unverified claims that the company is the best in the world."], "c": 2},
+    {"q": "14. A customer asks about a delayed shipment. Which department is most likely to provide the operational status, while customer service coordinates the reply?", "o": ["Human Resources", "Logistics or Supply Chain", "Research and Development", "Payroll"], "c": 1},
+    {"q": "15. Which statement most clearly distinguishes a mission from a vision?", "o": ["A mission describes the organization's present purpose; a vision describes the future it aims to create.", "A mission is the annual budget; a vision is the staff roster.", "A mission and vision always mean exactly the same thing.", "A mission describes competitors, while a vision lists suppliers."], "c": 0},
+    {"q": "16. A firm claims it is 'customer-focused' in its profile. Which evidence would make this claim more credible?", "o": ["A large decorative logo.", "A list of executive job titles only.", "A statement that it values customers more than competitors.", "Measured satisfaction results, response-time standards, and examples of improvements based on feedback."], "c": 3},
+    {"q": "17. Which wording best describes cross-functional collaboration?", "o": ["Each department works independently and shares nothing.", "Only managers contribute to decisions.", "Marketing, sales, and operations coordinate forecasts so campaigns match inventory and delivery capacity.", "Departments compete to control the same task."], "c": 2},
+    {"q": "18. An employee receives a data-protection inquiry but is not authorized to answer. What should they do?", "o": ["Guess based on what seems reasonable.", "Route it to the designated compliance or data-protection contact and avoid speculating.", "Ignore it indefinitely.", "Send internal documents to the requester."], "c": 1},
+    {"type": "section", "title": "Topic 4: Telephone, Virtual & Digital Communication", "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Remote communication requires clear turn-taking, reliable information, appropriate digital etiquette, and careful confirmation of commitments.", "When handling calls or virtual meetings, professionals should protect confidential information and summarize agreed actions before closing."]},
+    {"q": "19. A caller asks for an employee who is unavailable and requests confidential personal contact details. What is the best response?", "o": ["I can't share private contact details, but I can take a message or arrange an appropriate callback.", "Here is their personal number.", "Try calling their family.", "They are not here; call repeatedly."], "c": 0},
+    {"q": "20. During a video conference, a participant's audio repeatedly interrupts the speaker. What is the most tactful intervention?", "o": ["Tell them they are ruining the meeting.", "End the meeting without explanation.", "Ask the host to mute participants when not speaking and invite the person to contribute during the discussion.", "Continue speaking louder over the interruption."], "c": 2},
+    {"q": "21. You need to transfer a caller to another department. Which sequence is best?", "o": ["Transfer immediately without explanation.", "Explain the reason, ask permission to place the caller on hold, confirm the destination, and introduce the caller when possible.", "Tell the caller to dial random extensions.", "Ask the caller to repeat the issue to every department without assistance."], "c": 1},
+    {"q": "22. In a virtual meeting, the action owner and deadline are unclear. What should the facilitator do before closing?", "o": ["Assume everyone knows what to do.", "Leave it for the next meeting.", "Send a vague reminder next week.", "Recap each action, responsible person, deadline, and any dependencies."], "c": 3},
+    {"q": "23. Which response best handles a poor connection during a client call?", "o": ["I'm losing parts of your message; may I repeat the last point I heard and confirm the details by email afterward?", "Your internet is terrible.", "I'll pretend I heard everything.", "This call is pointless."], "c": 0},
+    {"q": "24. A colleague accidentally shares a screen showing confidential client information. What should you do?", "o": ["Take a screenshot for later.", "Discuss the information in the group chat.", "Prompt them discreetly to stop sharing or switch windows, then follow the organization's incident procedure if needed.", "Ignore it because the meeting is internal."], "c": 2},
+    {"type": "section", "title": "Topic 5: Persuasive Business Emails & Correspondence", "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Effective business correspondence uses a meaningful subject line, logical structure, professional tone, precise wording, and an explicit request or next step.", "Writers should check audience, attachments, confidentiality, grammar, and the risk of ambiguity before sending important messages."]},
+    {"q": "25. Which subject line is most effective for a time-sensitive but non-emergency request?", "o": ["PLEASE READ NOW!!!!", "Approval requested by 14 May: revised supplier quotation", "Hello", "Important stuff"], "c": 1},
+    {"q": "26. Choose the sentence with the most appropriate formal request.", "o": ["Send me the figures ASAP.", "You need to give me the figures.", "I want those figures now.", "Could you please send the updated sales figures by 2 p.m. Thursday so I can finalize the report?"], "c": 3},
+    {"q": "27. A supplier's quotation excludes installation costs, but your purchase request assumes installation is included. What should your email do?", "o": ["Ask the supplier to confirm whether installation is included and request a revised itemized quotation if it is excluded.", "Approve it and resolve the issue later.", "Assume all quotations include installation.", "Complain without stating the discrepancy."], "c": 0},
+    {"q": "28. Which sentence is grammatically correct and professional?", "o": ["Please find attach the revised contract for your review.", "Please finding attached the revised contract.", "Please find the revised contract attached for your review.", "Please found the revised contract attached."], "c": 2},
+    {"q": "29. You must email several external clients who should not see one another's addresses. Which field is appropriate for those recipients?", "o": ["To, with every address visible", "BCC, when appropriate for the message and organizational policy", "CC, because it hides addresses", "The subject field"], "c": 1},
+    {"q": "30. An email thread has become confusing because several issues are mixed together. What is the best approach?", "o": ["Continue adding unrelated points to the same paragraph.", "Reply with only 'See below'.", "Forward the entire thread to everyone.", "Summarize the decision, separate distinct issues where needed, and list the specific actions and deadlines."], "c": 3},
+    {"type": "section", "title": "Topic 6: Meetings, Negotiation & Decision-Making", "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Successful meetings have defined outcomes, balanced participation, and documented decisions. Skilled participants disagree respectfully and support recommendations with evidence.", "Negotiation aims to identify interests, explore options, and confirm responsibilities rather than merely win an argument."]},
+    {"q": "31. Two teams disagree over a launch date. What is the best first step toward a productive meeting?", "o": ["Clarify the shared objective, constraints, evidence, and decision criteria.", "Ask each team to defend its position without interruption.", "Choose the loudest team's date.", "Postpone the discussion indefinitely."], "c": 0},
+    {"q": "32. Which phrase expresses disagreement while keeping the discussion constructive?", "o": ["Your proposal is ridiculous.", "I disagree, and there is no point discussing it.", "I understand the rationale; however, the capacity figures suggest we should consider a phased rollout.", "That will never work because you don't understand operations."], "c": 2},
+    {"q": "33. Meeting minutes record a proposal but not whether it was approved. What should the minute-taker do?", "o": ["Record it as approved to keep the document simple.", "Verify the outcome with the chair or participants and distinguish proposals from decisions.", "Delete the entire discussion.", "Invent a likely decision."], "c": 1},
+    {"q": "34. In a negotiation, a supplier cannot reduce the unit price but can offer faster delivery. What approach is most useful?", "o": ["End the negotiation because price cannot change.", "Demand both concessions without discussion.", "Accept immediately without checking value.", "Explore whether delivery speed meets a priority and compare the total value of the alternative."], "c": 3},
+    {"q": "35. A participant repeatedly dominates a meeting. What should the chair do?", "o": ["Thank them, then invite other participants to contribute and keep the discussion balanced.", "Let them speak for the remaining time.", "Criticize them personally.", "Cancel the agenda."], "c": 0},
+    {"q": "36. Which closing statement best confirms accountability after a decision?", "o": ["We'll see what happens.", "Everyone knows the plan.", "To confirm, Mina will send the revised forecast by Tuesday, and Arun will approve the budget by Thursday.", "The discussion was interesting."], "c": 2},
+    {"type": "section", "title": "Topic 7: Business Presentations & Data Commentary", "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["A persuasive presentation develops a coherent argument, explains evidence accurately, and adapts detail to the audience.", "Effective presenters interpret charts rather than simply read them, signpost transitions, acknowledge limitations, and respond to questions professionally."]},
+    {"q": "37. A chart shows sales rising from 100 to 125 units. Which statement is accurate?", "o": ["Sales rose by 125%.", "Sales increased by 25 units, or 25% compared with the original 100 units.", "Sales doubled.", "Sales increased by 125 units."], "c": 1},
+    {"q": "38. Which opening best previews a structured presentation?", "o": ["I have many slides, so let's begin.", "I will read everything on the screen.", "There is no particular order to this talk.", "I'll outline the market challenge, compare two options, and finish with a recommendation and next steps."], "c": 3},
+    {"q": "39. A graph shows correlation between advertising spend and sales but does not establish causation. What should a presenter say?", "o": ["The figures show an association, but they do not by themselves prove that advertising caused the increase.", "Advertising definitely caused every sale.", "The graph proves there are no other influences.", "The relationship is meaningless and should be hidden."], "c": 0},
+    {"q": "40. An audience challenges the reliability of a data source. What is the strongest response?", "o": ["Tell them the question is irrelevant.", "Change the subject immediately.", "Acknowledge the limitation, explain the source and method, and state how the limitation affects the conclusion.", "Insist that all data are always accurate."], "c": 2},
+    {"q": "41. Which transition most clearly signals a move from analysis to recommendation?", "o": ["Anyway, next slide.", "Having reviewed the costs and risks, I'll now explain which option I recommend and why.", "That is all the information I have.", "Let's forget the previous section."], "c": 1},
+    {"q": "42. A slide contains eight paragraphs of text. What is the most effective revision for a live presentation?", "o": ["Keep every paragraph and read them aloud.", "Reduce the font until all text fits.", "Remove all evidence.", "Highlight the key message, use a simple visual or a few concise bullets, and explain supporting details verbally."], "c": 3},
+    {"type": "section", "title": "Topic 8: Customer Experience & Complaint Resolution", "image": "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Customer complaints provide information about service gaps and expectations. A professional response acknowledges impact, investigates facts, offers realistic remedies, and follows through.", "Empathy should be paired with accountability and clear boundaries; representatives must not promise outcomes they cannot authorize."]},
+    {"q": "43. A customer says a product arrived damaged and is angry. What should the representative do first?", "o": ["Acknowledge the inconvenience, listen carefully, and gather order details before explaining available remedies.", "Explain that shipping problems are never the company's fault.", "Promise a full refund before checking policy.", "Tell the customer to calm down."], "c": 0},
+    {"q": "44. A customer requests a refund outside the representative's authority. What is the best response?", "o": ["Approve it secretly.", "Refuse without explanation.", "Explain the policy, gather the relevant facts, and escalate the request to an authorized decision-maker.", "Promise that a manager will approve it."], "c": 2},
+    {"q": "45. Which response demonstrates empathy without admitting an unverified cause?", "o": ["Our warehouse definitely caused this.", "I understand how frustrating the delay is. I'll check the shipment record and update you by 3 p.m.", "You should have ordered earlier.", "This happens to everyone."], "c": 1},
+    {"q": "46. Several complaints report the same checkout error. What should the service team do beyond resolving individual cases?", "o": ["Close the complaints without analysis.", "Tell customers to try harder.", "Offer compensation but never investigate.", "Document the pattern, escalate it to the responsible team, and track whether the underlying issue is fixed."], "c": 3},
+    {"q": "47. A customer asks for a delivery date that the company cannot guarantee. Which response is best?", "o": ["The current estimate is Friday, but it is not guaranteed. I'll confirm the carrier's update and contact you if it changes.", "It will definitely arrive Friday.", "It might arrive sometime; don't ask again.", "We never know anything about delivery."], "c": 0},
+    {"q": "48. Which metric most directly measures the proportion of customer issues solved in the first interaction?", "o": ["Average invoice value", "Website color consistency", "First-contact resolution rate", "Number of staff meetings"], "c": 2},
+    {"type": "section", "title": "Topic 9: Commercial Vocabulary, Finance & Negotiation", "image": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=85", "paragraphs": ["Business professionals interpret quotations, invoices, revenue, expenses, liabilities, and payment terms to communicate accurately about transactions.", "Financial vocabulary supports informed decisions, while precise commercial language reduces disputes over price, delivery, scope, and responsibility."]},
+    {"q": "49. A quotation lists a unit price of 480 baht for 25 units before shipping. What is the merchandise subtotal before shipping?", "o": ["12,000 baht", "10,500 baht", "480 baht", "25,480 baht"], "c": 0},
+    {"q": "50. A business earns 850,000 baht in revenue and incurs 625,000 baht in total expenses. What is its profit before any other adjustments?", "o": ["1,475,000 baht", "625,000 baht", "850,000 baht", "225,000 baht"], "c": 3},
+    {"q": "51. Which document normally requests payment for goods or services supplied and states the amount due?", "o": ["Purchase requisition", "Invoice", "Meeting agenda", "Company profile"], "c": 1},
+    {"q": "52. A supplier offers 'net 30' payment terms. What does this generally mean?", "o": ["Payment must be made in 30 minutes.", "A 30% discount is automatic.", "Payment is due within 30 days under the agreed terms.", "The order contains 30 items."], "c": 2},
+    {"q": "53. Which item is generally classified as a liability for a business?", "o": ["Cash in the bank", "Equipment owned by the company", "Accounts receivable from customers", "An outstanding amount owed to a supplier"], "c": 3},
+    {"q": "54. A retailer's revenue rises, but expenses rise faster. What is the most defensible conclusion?", "o": ["Higher revenue alone does not guarantee higher profit; margins may have declined.", "Profit must have increased.", "Expenses do not affect profit.", "The company has no financial risk."], "c": 0},
+    {"q": "55. A buyer asks for a lower price, while the seller wants to protect profit. Which negotiation option may create mutual value?", "o": ["Hide all relevant terms.", "Reject every alternative.", "Explore volume, delivery schedule, service scope, or payment terms to find a workable trade-off.", "Agree to any price without calculating costs."], "c": 2},
+    {"q": "56. Which phrase most clearly distinguishes a quotation from an invoice?", "o": ["Both always prove payment has been made.", "A quotation proposes expected prices and terms; an invoice requests payment for a transaction.", "An invoice is used only before any order is discussed.", "A quotation is a receipt."], "c": 1},
+    {"q": "57. A company wants to compare its current-quarter sales with the previous quarter. Which expression is most precise?", "o": ["Sales are nice.", "The business is doing things.", "Sales have changed a lot.", "Quarter-on-quarter sales increased by 8%, from 500,000 to 540,000 baht."], "c": 3},
+    {"q": "58. A client disputes a late fee because the contract wording is unclear. What is the best professional response?", "o": ["Review the agreed terms and transaction record, explain the basis for the fee, and escalate any ambiguity before confirming the charge.", "Add another fee to discourage questions.", "Insist the client is wrong without checking.", "Delete the invoice and say nothing."], "c": 0},
+    {"q": "59. Which statement about break-even is correct?", "o": ["It is the point where revenue is always zero.", "It means a business has maximized its profit.", "It is the sales level at which total revenue equals total costs.", "It is the amount of cash owed to suppliers."], "c": 2},
+    {"q": "60. A business report states that a project is 'profitable' but provides no costs or revenue figures. What is the most appropriate assessment?", "o": ["The claim is proven because the report says so.", "The claim needs supporting financial evidence, such as relevant revenue, cost, and profit calculations.", "Only the project title is needed.", "The figures should be omitted to avoid confusion."], "c": 1}
+];
+
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 20).toFixed(2);
+    return { raw, weighted };
+}
+
+function saveExamScoreToFinalGrading(raw, weighted) {
+    const studentName = document.getElementById("studentName").value.trim();
+    const studentId = document.getElementById("studentId").value.trim();
+    if (!studentName || !/^[0-9]{11}$/.test(studentId)) {
+        alert("Please enter your full name and valid 11-digit Student ID before submitting.");
+        return false;
+    }
+    const FINAL_KEY = "cpvc_students_final_grading_system_v1";
+    let finalScores = {};
+    try { finalScores = JSON.parse(localStorage.getItem(FINAL_KEY) || "{}") || {}; } catch(e) { finalScores = {}; }
+    if (!finalScores[studentId]) finalScores[studentId] = {};
+    finalScores[studentId]["final"] = Number(Number(weighted).toFixed(2));
+    finalScores[studentId]["finalMeta"] = {
+        raw: Number(raw),
+        weighted: Number(Number(weighted).toFixed(2)),
+        studentName,
+        submittedAt: new Date().toISOString()
+    };
+    localStorage.setItem(FINAL_KEY, JSON.stringify(finalScores));
+    return true;
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+    const { raw, weighted } = calculateScore();
+    if (!saveExamScoreToFinalGrading(raw, weighted)) return;
+    examSubmitted = true;
+    
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">EXAM SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the examination.</p>
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            20% Weighted Score: <span style="color:var(--accent);">${weighted} / 20</span>
+        </div>
+    `;
+    
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 3600;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
